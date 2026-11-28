@@ -1,0 +1,50 @@
+{
+  "info": {
+    "name": "Terraria API - demonstracao CRUD",
+    "description": "Exemplos de GET, POST, PUT e DELETE para apresentar a atividade. Execute primeiro os POSTs de bioma, NPC, chefe e item nesta ordem.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Biomas",
+      "item": [
+        { "name": "POST - criar Floresta", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Floresta\",\n  \"description\": \"Bioma inicial com arvores e slimes.\"\n}" }, "url": "{{baseUrl}}/api/biomas" } },
+        { "name": "GET - listar biomas", "request": { "method": "GET", "url": "{{baseUrl}}/api/biomas" } },
+        { "name": "GET - consultar bioma por ID", "request": { "method": "GET", "url": "{{baseUrl}}/api/biomas/{{id}}" } },
+        { "name": "PUT - atualizar bioma", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Floresta Verde\",\n  \"description\": \"Bioma inicial atualizado.\"\n}" }, "url": "{{baseUrl}}/api/biomas/{{id}}" } },
+        { "name": "DELETE - excluir bioma", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/biomas/{{id}}" } }
+      ]
+    },
+    {
+      "name": "NPCs",
+      "item": [
+        { "name": "POST - criar Guide", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Guide\",\n  \"role\": \"Ajuda com receitas\",\n  \"biome\": { \"id\": 1 }\n}" }, "url": "{{baseUrl}}/api/npcs" } },
+        { "name": "GET - listar NPCs", "request": { "method": "GET", "url": "{{baseUrl}}/api/npcs" } },
+        { "name": "PUT - atualizar NPC 1", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Guide\",\n  \"role\": \"Ajuda com receitas e itens\",\n  \"biome\": { \"id\": 1 }\n}" }, "url": "{{baseUrl}}/api/npcs/1" } },
+        { "name": "DELETE - excluir NPC 1", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/npcs/1" } }
+      ]
+    },
+    {
+      "name": "Chefes",
+      "item": [
+        { "name": "POST - criar Eye of Cthulhu", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Eye of Cthulhu\",\n  \"health\": 2800,\n  \"difficulty\": \"Inicial\",\n  \"biome\": { \"id\": 1 }\n}" }, "url": "{{baseUrl}}/api/bosses" } },
+        { "name": "GET - listar chefes", "request": { "method": "GET", "url": "{{baseUrl}}/api/bosses" } },
+        { "name": "PUT - atualizar chefe 1", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Eye of Cthulhu\",\n  \"health\": 3000,\n  \"difficulty\": \"Inicial\",\n  \"biome\": { \"id\": 1 }\n}" }, "url": "{{baseUrl}}/api/bosses/1" } },
+        { "name": "DELETE - excluir chefe 1", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/bosses/1" } }
+      ]
+    },
+    {
+      "name": "Itens",
+      "item": [
+        { "name": "POST - criar Demonite Ore", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demonite Ore\",\n  \"category\": \"Minerio\",\n  \"rarity\": \"Comum\",\n  \"boss\": { \"id\": 1 }\n}" }, "url": "{{baseUrl}}/api/itens" } },
+        { "name": "GET - listar itens", "request": { "method": "GET", "url": "{{baseUrl}}/api/itens" } },
+        { "name": "PUT - atualizar item 1", "request": { "method": "PUT", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Demonite Ore\",\n  \"category\": \"Minerio\",\n  \"rarity\": \"Incomum\",\n  \"boss\": { \"id\": 1 }\n}" }, "url": "{{baseUrl}}/api/itens/1" } },
+        { "name": "DELETE - excluir item 1", "request": { "method": "DELETE", "url": "{{baseUrl}}/api/itens/1" } }
+      ]
+    }
+  ]
+}
